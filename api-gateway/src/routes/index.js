@@ -7,6 +7,7 @@ const  config  = require('../config')
 const router = express.Router();
 
 const userServiceProxy= createProxy('userService', config.services.USER_SERVICE_URL);
+router.get("/users/players/games", endpointRateLimit(100, 900000), userServiceProxy);
  router.post(
      '/users/auth/login',
      endpointRateLimit(100, 900000),// 100 requests per 15 minutes

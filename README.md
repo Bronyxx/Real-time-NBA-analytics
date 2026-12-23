@@ -10,6 +10,24 @@ Built as a learning project to understand distributed systems with real, meaning
 
 ---
 
+## Courtside scoreboard
+
+Use Node.js 22.12+ and run the following from the repository root.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [the scoreboard](http://localhost:5173/) or [the sample slate](http://localhost:5173/?demo). Demo mode uses fictional scores and works without backend services. Click a game to feature it, or use the star to save it in this browser. Saved games are grouped by the selected date. Team logos load from the NBA CDN with abbreviation fallbacks.
+
+For real scores, start the configured Player service (port 3001, including its Redis, Kafka, Prisma and BALLDONTLIE_API_KEY setup) and API gateway (port 3000, Redis). Keep the key on the server. Vite proxies GET /api/users/players/games to the gateway, which forwards to /players/games. Set GATEWAY_URL before starting Vite to use a different gateway.
+
+The client requests one Eastern calendar day and filters it locally. Today's games refresh every minute while the tab is visible. The service may return cached scores during upstream outages. Each successful upstream fetch also produces a Kafka event.
+
+Run `npm test` and `npm run build` in frontend. For deployment, serve frontend/dist and reverse proxy /api to the gateway on the same origin.
+
 ## 🏗️ Architecture
 
 ```
